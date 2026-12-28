@@ -1,4 +1,4 @@
-const ACCESS_KEY = "NetraM_Portfolio_2007_12_11";
+const ACCESS_KEY = "b2e70621-4648-4346-adfa-4e9f35b180b7";
 
 /* Keep interactions in this file so the page works without any animation libraries. */
 (() => {
