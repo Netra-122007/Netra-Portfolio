@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+  <style>
+    :root { --paper: #f7f6f2; --ink: #111111; --accent: #4f46e5; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #111111; --ink: #f7f6f2; --accent: #817aff; }
+    }
+  </style>
+  <rect width="960" height="540" fill="var(--paper)"/>
+  <g fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M422 239 294 183"/>
+    <path d="m538 239 128-56"/>
+    <path d="M480 350v69"/>
+  </g>
+  <g fill="var(--paper)" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="250" cy="164" r="72"/>
+    <circle cx="710" cy="164" r="72"/>
+    <circle cx="480" cy="438" r="72"/>
+    <circle cx="480" cy="270" r="93"/>
+  </g>
+  <g fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M458 270h44m-22-22v44m-16-16 32-32m-32 32 32 32"/>
+    <path d="m231 153 15 15 25-27m-33 42h37"/>
+    <path d="M691 132h38v54h-38zM700 147h20m-20 12h20m-20 12 7 7 13-14"/>
+    <path d="M457 418h46v39h-46zm9 12h25m-25 10h25"/>
+    <circle cx="507" cy="449" r="12"/>
+    <path d="M507 442v8l5 3"/>
+  </g>
+  <g fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round">
+    <circle cx="480" cy="270" r="11"/>
+    <circle cx="250" cy="164" r="5"/>
+    <circle cx="710" cy="164" r="5"/>
+    <circle cx="480" cy="438" r="5"/>
+  </g>
+</svg>

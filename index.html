@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Portfolio of Netra M — Computer Science Engineering student at Velalar College of Engineering and Technology.">
+  <meta property="og:title" content="Netra M — Portfolio">
+  <meta property="og:description" content="Computer Science Engineering student building a thoughtful foundation in technology.">
+  <meta property="og:type" content="website">
+  <title>Netra M — Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Run local controls first; optional CDN libraries only enhance scroll motion. -->
+  <script defer src="script.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+</head>
+<body class="intro-active">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="custom-cursor" aria-hidden="true"></div>
+
+  <!-- The intro waits for a visitor gesture before trying to play sound. -->
+  <section class="intro-screen" id="intro-screen" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="intro-curtain" aria-hidden="true"></div>
+    <div class="intro-content">
+      <p class="intro-eyebrow">NETRA M <span>—</span> PORTFOLIO</p>
+      <h2 id="intro-title" aria-label="A small introduction before you explore.">
+        <span class="intro-title-line" aria-hidden="true">A small introduction</span>
+        <span class="intro-title-line" aria-hidden="true">before you explore.</span>
+      </h2>
+      <p class="intro-note">Take a moment. Sound is optional.</p>
+      <div class="intro-actions">
+        <button class="button button-light magnetic" type="button" data-intro="sound"><span class="sound-wave-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Enter with sound</span><span aria-hidden="true">↗</span></button>
+        <button class="button button-light-outline magnetic" type="button" data-intro="silent">Enter silently <span aria-hidden="true">↗</span></button>
+      </div>
+      <button class="intro-skip" type="button" data-intro="skip">Skip <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+
+  <aside class="voice-captions" id="voice-captions" aria-hidden="true">
+    <div class="caption-copy">
+      <p class="eyebrow">A QUICK HELLO</p>
+      <p class="caption-words" id="caption-words" aria-hidden="true"></p>
+      <span class="visually-hidden" id="caption-announcer" aria-live="polite"></span>
+    </div>
+    <div class="caption-actions">
+      <button type="button" class="caption-button" id="mute-voice" aria-pressed="false">Mute</button>
+      <button type="button" class="caption-button" id="skip-voice">Skip</button>
+    </div>
+  </aside>
+
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="wordmark" href="#home" aria-label="Netra M home">NM<span>.</span></a>
+      <div class="nav-links" id="nav-links">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#journey">Journey</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle icon-button" type="button" aria-label="Switch to dark mode" title="Toggle color theme">
+          <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+          </svg>
+        </button>
+        <button class="menu-toggle icon-button" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- The canvas provides the kinetic wordmark; this real heading stays available to assistive tech. -->
+    <section class="hero shell" id="home" aria-labelledby="hero-title">
+      <h1 class="visually-hidden" id="hero-title">Netra M — Computer Science Engineering Student</h1>
+      <canvas class="particle-canvas" id="particle-canvas" aria-hidden="true"></canvas>
+      <div class="code-symbols" aria-hidden="true">
+        <span class="code-symbol" data-depth="0.025">&lt;/&gt;</span>
+        <span class="code-symbol" data-depth="0.045">{ }</span>
+        <span class="code-symbol" data-depth="0.018">01</span>
+        <span class="code-symbol" data-depth="0.035">[ ]</span>
+        <span class="code-symbol" data-depth="0.022">;</span>
+      </div>
+      <button class="replay-intro" id="replay-intro" type="button" aria-label="Replay introduction">↺ <span>Replay intro</span></button>
+      <div class="hero-center">
+        <p class="hero-kicker"><span class="status-dot"></span> PORTFOLIO / 2026</p>
+        <p class="static-hero-name" aria-hidden="true">NETRA M</p>
+        <canvas class="sound-wave" id="sound-wave" aria-hidden="true"></canvas>
+        <p class="hero-role-line">I AM A <span id="role-text">CSE Student</span><span class="typing-caret" aria-hidden="true"></span></p>
+        <div class="hero-actions">
+          <a class="button button-dark magnetic" href="#work">View Projects <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline magnetic" href="#contact">Contact Me <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline magnetic" href="assets/netra-resume.docx" download="Netra-M-Resume.docx">Download Resume <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="hero-bottom">
+        <span>BASED IN TAMIL NADU, INDIA</span>
+        <a href="#about" class="scroll-cue">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
+        <span>01 — 08</span>
+      </div>
+    </section>
+
+    <!-- About and education details. -->
+    <section class="about section shell" id="about" aria-labelledby="about-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">01 / ABOUT</p>
+        <h2 id="about-title">A little about<br>where I’m <em>headed.</em></h2>
+      </div>
+      <div class="about-content reveal">
+        <p class="about-lead">I’m a second-year Computer Science and Engineering student at Velalar College of Engineering and Technology, learning by making, collaborating, and staying curious.</p>
+        <div class="about-details">
+          <p>My current focus is building a strong foundation across programming, web technologies, and databases while exploring ideas with people around me.</p>
+          <dl class="detail-list">
+            <div><dt>DEGREE</dt><dd>B.E. Computer Science and Engineering</dd></div>
+            <div><dt>COLLEGE</dt><dd>Velalar College of Engineering and Technology</dd></div>
+            <div><dt>EXPECTED</dt><dd>Graduation 2029</dd></div>
+            <div><dt>CGPA</dt><dd>9.37 / 10</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- These data-count values are the final counter values used by the animation. -->
+    <section class="stats section shell" aria-label="Highlights">
+      <div class="stat reveal"><span class="stat-number" data-count="9.37" data-decimals="2">9.37</span><span class="stat-label">CURRENT CGPA</span></div>
+      <div class="stat reveal"><span class="stat-number" data-count="5" data-suffix="+">5+</span><span class="stat-label">PRESENTATIONS</span></div>
+      <div class="stat reveal"><span class="stat-number" data-count="3" data-suffix="+">3+</span><span class="stat-label">HACKATHONS</span></div>
+      <div class="stat reveal"><span class="stat-number" data-count="2">2</span><span class="stat-label">FINALS SHORTLISTS</span></div>
+    </section>
+
+    <!-- Skills are listed in groups and repeated below for the continuous marquee. -->
+    <section class="skills section shell" id="skills" aria-labelledby="skills-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">02 / TOOLKIT</p>
+        <h2 id="skills-title">Tools I’m learning<br>to make <em>things work.</em></h2>
+      </div>
+      <div class="skill-groups reveal">
+        <div class="skill-row skill-row--three">
+          <div class="skill-group">
+            <h3>Programming</h3>
+            <ul class="skill-pills" aria-label="Programming skills">
+              <li>C</li><li>Python</li><li>Java (basics)</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Web</h3>
+            <ul class="skill-pills" aria-label="Web skills">
+              <li>HTML</li><li>CSS</li><li>JavaScript (basics)</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Database</h3>
+            <ul class="skill-pills" aria-label="Database skills">
+              <li>MongoDB</li><li>SQL (basics)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="skill-row skill-row--two">
+          <div class="skill-group">
+            <h3>Tools</h3>
+            <ul class="skill-pills" aria-label="Tools">
+              <li>Git</li><li>GitHub</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Strengths</h3>
+            <ul class="skill-pills" aria-label="Strengths">
+              <li>Communication</li><li>Compering</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="marquee" aria-label="Skills: C, Python, Java, HTML, CSS, JavaScript, MongoDB, SQL, Git, GitHub">
+        <div class="marquee-track" aria-hidden="true">
+          <span>C</span><b>•</b><span>PYTHON</span><b>•</b><span>JAVA</span><b>•</b><span>HTML</span><b>•</b><span>CSS</span><b>•</b><span>JAVASCRIPT</span><b>•</b><span>MONGODB</span><b>•</b><span>SQL</span><b>•</b><span>GIT &amp; GITHUB</span><b>•</b>
+          <span>C</span><b>•</b><span>PYTHON</span><b>•</b><span>JAVA</span><b>•</b><span>HTML</span><b>•</b><span>CSS</span><b>•</b><span>JAVASCRIPT</span><b>•</b><span>MONGODB</span><b>•</b><span>SQL</span><b>•</b><span>GIT &amp; GITHUB</span><b>•</b>
+        </div>
+      </div>
+    </section>
+
+    <!-- The project previews below are illustrative interfaces with sample content. -->
+    <section class="work section shell" id="work" aria-labelledby="work-title">
+      <div class="section-heading work-heading reveal">
+        <div><p class="eyebrow">03 / SELECTED WORK</p><h2 id="work-title">Learning through<br><em>building.</em></h2></div>
+        <p class="section-aside">A selection of projects.</p>
+      </div>
+      <div class="project-list">
+        <article class="project-card reveal" data-project="01">
+          <div class="project-art project-art--phishlens" role="img" aria-label="PhishLens AI sample inbox shown inside a browser frame, with a highlighted suspicious link and SPF, DKIM, and DMARC check chips.">
+            <div class="mockup-window mockup-window--dark">
+              <div class="browser-toolbar">
+                <span class="browser-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="browser-address">phishlens.local / inbox</span>
+                <span class="browser-menu" aria-hidden="true">•••</span>
+              </div>
+              <div class="mockup-app phish-app">
+                <aside class="mockup-sidebar" aria-hidden="true">
+                  <span class="mockup-monogram">PL</span>
+                  <i class="sidebar-icon is-selected"></i><i class="sidebar-icon"></i><i class="sidebar-icon"></i><i class="sidebar-icon"></i>
+                </aside>
+                <div class="phish-main">
+                  <div class="phish-heading"><div><span class="interface-kicker">SAMPLE INBOX</span><strong>Message review</strong></div><span class="sample-badge">DEMO</span></div>
+                  <div class="phish-mail-card">
+                    <span class="scan-beam" aria-hidden="true"></span>
+                    <div class="phish-mail-header">
+                      <span class="mail-avatar" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M3 6.5h18v12H3zM3.5 7l8.5 6 8.5-6"/></svg>
+                      </span>
+                      <div class="mail-sender"><strong>Delivery update</strong><span>updates@parcel.test</span></div>
+                      <span class="mail-label">SAMPLE</span>
+                    </div>
+                    <p class="mail-subject">Package requires attention</p>
+                    <p class="mail-copy">Please review the delivery details using this link:</p>
+                    <div class="suspicious-link"><span>parcel-review.example</span><span>FLAGGED</span></div>
+                    <p class="mail-copy">This is sample email content for the preview.</p>
+                  </div>
+                  <div class="mail-checks" aria-hidden="true">
+                    <div><strong>SPF</strong><span>CHECK</span></div><div><strong>DKIM</strong><span>CHECK</span></div><div><strong>DMARC</strong><span>CHECK</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-copy">
+            <div class="project-meta"><span>01 — PROJECT</span><span>01 / 03</span></div>
+            <h3>PhishLens AI</h3>
+            <p class="project-description">An AI-powered cybersecurity project designed to detect and analyse phishing threats, suspicious URLs, emails, and potential security risks.</p>
+            <ul class="project-tags" aria-label="PhishLens AI tags">
+              <li>AI / Machine Learning</li><li>IOC Analysis</li><li>IP Analysis</li><li>SPF, DKIM &amp; DMARC</li><li>BEC Detection</li><li>Vercel</li>
+            </ul>
+            <div class="project-links">
+              <a class="project-link" href="https://github.com/Netra-122007/PhishLens-AI-2" target="_blank" rel="noopener noreferrer" aria-label="View PhishLens AI on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+              <a class="project-link" href="" hidden target="_blank" rel="noopener noreferrer" aria-label="Live demo for PhishLens AI">Live Demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card reveal" data-project="02">
+          <div class="project-art project-art--guardian" role="img" aria-label="Guardian AI sample workflow in a browser window, with a glowing agent connected to tool, policy, and audit log nodes.">
+            <div class="mockup-window mockup-window--dark">
+              <div class="browser-toolbar">
+                <span class="browser-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="browser-address">guardian.local / workflows</span>
+                <span class="browser-menu" aria-hidden="true">•••</span>
+              </div>
+              <div class="guardian-app">
+                <div class="guardian-heading"><div><span class="interface-kicker">SAMPLE WORKSPACE</span><strong>Workflow map</strong></div><span class="sample-badge">DEMO</span></div>
+                <div class="workflow-map">
+                  <span class="workflow-link workflow-link--tool" aria-hidden="true"></span>
+                  <span class="workflow-link workflow-link--policy" aria-hidden="true"></span>
+                  <span class="workflow-link workflow-link--audit" aria-hidden="true"></span>
+                  <svg class="workflow-lines" viewBox="0 0 600 270" preserveAspectRatio="none" aria-hidden="true">
+                    <circle class="workflow-pulse" r="5"><animateMotion class="workflow-motion" begin="indefinite" dur="2.8s" repeatCount="indefinite" path="M300 134 C260 104 202 75 110 50"/></circle>
+                    <circle class="workflow-pulse" r="5"><animateMotion class="workflow-motion" begin="indefinite" dur="3.1s" repeatCount="indefinite" path="M300 134 C340 104 398 75 490 50"/></circle>
+                    <circle class="workflow-pulse" r="5"><animateMotion class="workflow-motion" begin="indefinite" dur="2.6s" repeatCount="indefinite" path="M300 145 V225"/></circle>
+                  </svg>
+                  <div class="workflow-node workflow-node--agent"><span class="agent-orb" aria-hidden="true"></span><strong>Agent</strong><small>ORCHESTRATOR</small></div>
+                  <div class="workflow-node workflow-node--tool"><span class="node-symbol" aria-hidden="true">↗</span><strong>Tool</strong></div>
+                  <div class="workflow-node workflow-node--policy"><span class="node-symbol" aria-hidden="true">◇</span><strong>Policy</strong></div>
+                  <div class="workflow-node workflow-node--audit"><span class="node-symbol" aria-hidden="true">≡</span><strong>Audit log</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-copy">
+            <div class="project-meta"><span>02 — PROJECT</span><span>02 / 03</span></div>
+            <h3>Guardian AI</h3>
+            <p class="project-description">An AI-powered intelligent agent system designed to perform tasks using tools, policies, and structured workflows with proper auditing.</p>
+            <ul class="project-tags" aria-label="Guardian AI tags">
+              <li>AI Agents</li><li>n8n</li><li>Agent Tools</li><li>Policy Management</li><li>Audit Logging</li>
+            </ul>
+            <div class="project-links">
+              <a class="project-link" href="https://github.com/Netra-122007/guardian-ai" target="_blank" rel="noopener noreferrer" aria-label="View Guardian AI on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+              <a class="project-link" href="" hidden target="_blank" rel="noopener noreferrer" aria-label="Live demo for Guardian AI">Live Demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card reveal" data-project="03">
+          <div class="project-art project-art--scriptora" role="img" aria-label="Scriptora AI sample preview inside a browser frame, showing a handwritten sample on the left and typed sample text on the right.">
+            <div class="mockup-window mockup-window--light">
+              <div class="browser-toolbar">
+                <span class="browser-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="browser-address">scriptora.local / workspace</span>
+                <span class="browser-menu" aria-hidden="true">•••</span>
+              </div>
+              <div class="scriptora-app">
+                <div class="scriptora-heading"><span>HANDWRITTEN INPUT</span><span>EDITABLE TEXT</span></div>
+                <div class="scriptora-panels">
+                  <div class="handwriting-sheet">
+                    <span class="sheet-label">SAMPLE INPUT</span>
+                    <svg class="handwriting-sample" viewBox="0 0 220 130" aria-hidden="true">
+                      <path d="M18 45c10-25 21-35 28-18 6 15 9 40 18 39 10-1 13-39 22-43 8-3 5 43 17 42 9 0 15-26 24-29 9-3 14 15 22 15 6 0 13-10 20-12 8-1 8 8 17 8"/>
+                      <path d="M25 67c26 6 45 4 62-4M81 83c28 4 50 0 72-7M38 95c35 3 65-1 91-8"/>
+                    </svg>
+                    <span class="paper-rule"></span><span class="paper-rule paper-rule--short"></span>
+                  </div>
+                  <span class="scriptora-transfer" aria-hidden="true"><i class="scriptora-flow-dot"></i><b>→</b></span>
+                  <div class="typed-sheet">
+                    <span class="sheet-label">SAMPLE OUTPUT</span>
+                    <p class="typed-sample">Hello there,<br><br>Meet me at the library after class.<br><br>See you soon.</p>
+                    <span class="scriptora-cursor" aria-hidden="true"></span>
+                    <span class="typed-edit-mark" aria-hidden="true">EDITABLE</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-copy">
+            <div class="project-meta"><span>03 — PROJECT</span><span>03 / 03</span></div>
+            <h3>Scriptora AI</h3>
+            <p class="project-description">An AI-powered handwriting recognition project that explores converting handwritten input into editable digital text.</p>
+            <ul class="project-tags" aria-label="Scriptora AI tags">
+              <li>Artificial Intelligence</li><li>Handwriting Recognition</li><li>Image Processing</li><li>Text Recognition</li>
+            </ul>
+            <div class="project-links">
+              <a class="project-link" href="https://github.com/Netra-122007/scriptora_ai_2.0" target="_blank" rel="noopener noreferrer" aria-label="View Scriptora AI on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+              <a class="project-link" href="" hidden target="_blank" rel="noopener noreferrer" aria-label="Live demo for Scriptora AI">Live Demo <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="project-note">Interface previews use sample content for illustration.</p>
+    </section>
+
+    <!-- Timeline entries intentionally have no dates. -->
+    <section class="journey section shell" id="journey" aria-labelledby="journey-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">04 / MILESTONES</p>
+        <h2 id="journey-title">A work in<br><em>progress.</em></h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-track" aria-hidden="true"><span class="timeline-fill"></span></div>
+        <article class="timeline-item reveal"><span class="timeline-index">01</span><div><h3>Shortlisted for finals</h3><p>HackFusion — international level hackathon</p></div><span class="timeline-type">HACKATHON</span></article>
+        <article class="timeline-item reveal"><span class="timeline-index">02</span><div><h3>Shortlisted for finals</h3><p>Zentro — college department level hackathon</p></div><span class="timeline-type">HACKATHON</span></article>
+        <article class="timeline-item reveal"><span class="timeline-index">03</span><div><h3>Participated in 3–4 hackathons</h3><p>Learning, collaborating, and building with teams.</p></div><span class="timeline-type">PARTICIPATION</span></article>
+        <article class="timeline-item reveal"><span class="timeline-index">04</span><div><h3>Delivered 5–6 presentations</h3><p>Sharing ideas and growing as a communicator.</p></div><span class="timeline-type">PRESENTATIONS</span></article>
+        <article class="timeline-item reveal"><span class="timeline-index">05</span><div><h3>Attended workshops</h3><p>Continuing to explore new topics and perspectives.</p></div><span class="timeline-type">LEARNING</span></article>
+      </div>
+    </section>
+
+    <!-- Activities and community involvement. -->
+    <section class="activities section shell" aria-labelledby="activities-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">05 / COMMUNITY</p>
+        <h2 id="activities-title">Learning is<br><em>better together.</em></h2>
+        <p class="activities-intro">A consistent academic performer with a creative side and a curiosity for tech.</p>
+      </div>
+      <div class="activity-card reveal">
+        <span class="activity-mark">P</span>
+        <div><p class="eyebrow">ACTIVITY</p><h3>PyMentor – Club PyLamp</h3></div>
+        <span class="activity-arrow" aria-hidden="true">↗</span>
+      </div>
+      <div class="learning-cards">
+        <article class="learning-card reveal">
+          <div class="learning-card-heading">
+            <svg class="learning-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m14.5 5.5 4 4M4 20l4.2-.9L19 8.3a2.1 2.1 0 0 0-3-3L5.2 16.1 4 20Z"></path>
+              <path d="M13 7 17 11"></path>
+            </svg>
+            <h3>Create <span class="learning-card-context">(skills I have)</span></h3>
+          </div>
+          <ul class="learning-tags">
+            <li>Poster Design</li>
+            <li>Video Editing</li>
+          </ul>
+        </article>
+        <article class="learning-card reveal">
+          <div class="learning-card-heading">
+            <svg class="learning-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"></path>
+              <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7h8"></path>
+            </svg>
+            <h3>Learning</h3>
+          </div>
+          <ul class="learning-tags">
+            <li>Motion Graphics</li>
+            <li>UI/UX Design</li>
+          </ul>
+        </article>
+        <article class="learning-card reveal">
+          <div class="learning-card-heading">
+            <svg class="learning-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5"></circle>
+              <path d="m15.5 15.5 5 5M10.5 7v7M7 10.5h7"></path>
+            </svg>
+            <h3>Exploring</h3>
+          </div>
+          <ul class="learning-tags">
+            <li>Cybersecurity (just started)</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- The contact action stays on this page and sends through Web3Forms. -->
+    <section class="contact section shell" id="contact" aria-labelledby="contact-title">
+      <p class="eyebrow reveal">06 / GET IN TOUCH</p>
+      <h2 class="contact-title reveal" id="contact-title">Have a good<br>idea? <em>Let’s talk.</em></h2>
+      <form class="contact-form reveal" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+        <div class="contact-field-row">
+          <label class="contact-field">
+            <span>Name</span>
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+          <label class="contact-field">
+            <span>Email</span>
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+        </div>
+        <label class="contact-field">
+          <span>Message</span>
+          <textarea name="message" rows="5" required></textarea>
+        </label>
+        <div class="contact-honeypot" aria-hidden="true">
+          <label>Leave this field empty<input type="checkbox" name="botcheck" tabindex="-1"></label>
+        </div>
+        <div class="contact-form-actions">
+          <button class="button button-light contact-submit" type="submit">
+            <span class="submit-label">Send message</span><span aria-hidden="true">↗</span>
+          </button>
+          <p class="contact-form-status" id="contact-form-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        </div>
+      </form>
+      <div class="contact-bottom">
+        <p>Find me around the web</p>
+        <div class="social-links">
+          <a href="https://github.com/Netra-122007" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/netra-malairaj-938587394" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="https://leetcode.com/u/Netra_2007/" target="_blank" rel="noopener noreferrer">LeetCode <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <a class="wordmark" href="#home">NM<span>.</span></a>
+    <p>DESIGNED &amp; BUILT BY NETRA M</p>
+    <a href="#home" class="back-top">BACK TO TOP ↑</a>
+    <span class="footer-year">© <span id="year">2026</span></span>
+  </footer>
+</body>
+</html>

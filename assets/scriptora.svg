@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+  <style>
+    :root { --paper: #f7f6f2; --ink: #111111; --accent: #4f46e5; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #111111; --ink: #f7f6f2; --accent: #817aff; }
+    }
+  </style>
+  <rect width="960" height="540" fill="var(--paper)"/>
+  <g fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M142 286c27-67 54-91 70-47 15 42 21 104 42 101 24-3 33-106 54-115 18-8 12 113 40 112 20-1 35-68 56-75 21-7 32 38 53 38"/>
+    <path d="M165 343c48 12 84 6 120-7m-74-126c17 23 30 43 46 69"/>
+    <path d="M483 270h86"/>
+    <path stroke="var(--accent)" d="m553 253 18 17-18 17"/>
+    <path d="M624 191h182m-182 45h148m-148 45h190m-190 45h155m-155 45h177"/>
+  </g>
+  <g fill="var(--accent)">
+    <circle cx="595" cy="191" r="3"/>
+    <circle cx="595" cy="236" r="3"/>
+    <circle cx="595" cy="281" r="3"/>
+    <circle cx="595" cy="326" r="3"/>
+    <circle cx="595" cy="371" r="3"/>
+  </g>
+</svg>
